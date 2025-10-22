@@ -11,16 +11,13 @@ import logging
 from datetime import datetime
 from typing import Dict, Any
 
-# Añadir el directorio de Vision Wagon al path
-sys.path.append('/home/ubuntu/vision_wagon')
-
-from vision_wagon.config.config_manager import get_config
-from vision_wagon.database.database import db_manager, init_database
-from vision_wagon.orchestrator.orchestrator import get_orchestrator
-from vision_wagon.agents.operational.moderation_agent import ModerationAgent
-from vision_wagon.agents.operational.coaching_agent import CoachingAgent
-from vision_wagon.agents.operational.narrativearchitect_agent import NarrativeArchitectAgent
-from vision_wagon.agents.operational.assembly_agent import AssemblyAgent
+from vision_wagon.config_manager import get_config
+from vision_wagon.database import db_manager, init_db
+from vision_wagon.orchestrator import get_orchestrator
+from vision_wagon.agents.moderation_agent import ModerationAgent
+from vision_wagon.agents.coaching_agent import CoachingAgent
+from vision_wagon.agents.narrativearchitect_agent import NarrativeArchitectAgent
+from vision_wagon.agents.assembly_agent import AssemblyAgent
 
 # Configurar logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -42,7 +39,7 @@ class IntegrationTester:
             logger.info("✅ Configuración cargada")
             
             # Inicializar base de datos
-            await init_database()
+            await init_db()
             logger.info("✅ Base de datos inicializada")
             
             # Obtener orchestrator
@@ -279,10 +276,10 @@ async def main():
     
     # Guardar reporte
     import json
-    with open('/home/ubuntu/integration_test_report.json', 'w') as f:
+    with open('integration_test_report.json', 'w') as f:
         json.dump(report, f, indent=2)
     
-    logger.info(f"📄 Reporte guardado en: /home/ubuntu/integration_test_report.json")
+    logger.info(f"📄 Reporte guardado en: integration_test_report.json")
     
     return success
 

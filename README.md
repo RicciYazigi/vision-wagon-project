@@ -29,25 +29,28 @@ Vision Wagon es un sistema completo de inteligencia artificial que integra múlt
 ## Estructura del Proyecto
 
 ```
-vision_wagon_project/
-├── vision_wagon/              # Código principal del sistema
-│   ├── agents/               # Agentes inteligentes
-│   ├── cli/                  # Interfaz de línea de comandos
-│   ├── constructor/          # Constructores y generadores
-│   ├── tests/               # Pruebas unitarias
-│   ├── main.py              # Punto de entrada principal
-│   ├── orchestrator.py      # Coordinador central
-│   ├── database.py          # Gestión de base de datos
-│   └── config.yaml          # Configuración del sistema
-├── clients/                  # Aplicaciones cliente
-│   └── nomada_alpha/        # Cliente Nómada Alpha
-│       └── dashboard/       # Dashboard web React
-├── infra/                   # Infraestructura
-│   ├── grafana/            # Monitoreo
-│   ├── nginx/              # Proxy reverso
-│   └── prometheus/         # Métricas
-├── docs/                    # Documentación
-└── tests/                   # Pruebas de integración
+vision-wagon-project/
+├── vision_wagon_project_final/
+│   ├── vision_wagon/              # Código principal del sistema
+│   │   ├── agents/               # Agentes inteligentes
+│   │   ├── cli/                  # Interfaz de línea de comandos
+│   │   ├── constructor/          # Constructores y generadores
+│   │   ├── tests/               # Pruebas unitarias
+│   │   ├── main.py              # Punto de entrada principal
+│   │   ├── orchestrator.py      # Coordinador central
+│   │   ├── database.py          # Gestión de base de datos
+│   │   ├── alembic.ini          # Configuración de Alembic
+│   │   └── requirements.txt     # Dependencias de Python
+│   ├── clients/                  # Aplicaciones cliente
+│   │   └── nomada_alpha/        # Cliente Nómada Alpha
+│   │       └── dashboard/       # Dashboard web React
+│   ├── infra/                   # Infraestructura
+│   │   ├── grafana/            # Monitoreo
+│   │   ├── nginx/              # Proxy reverso
+│   │   └── prometheus/         # Métricas
+│   ├── docs/                    # Documentación
+│   └── tests/                   # Pruebas de integración
+└── README.md
 ```
 
 ## Instalación
@@ -56,35 +59,37 @@ vision_wagon_project/
 - Python 3.8+
 - Node.js 16+
 - PostgreSQL 12+
-- Redis (opcional, para cache)
+- Docker y Docker Compose (recomendado)
 
 ### Instalación del Backend
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/visionwagon/vision-wagon.git
-cd vision-wagon
+git clone https://github.com/RicciYazigi/vision-wagon-project.git
+cd vision-wagon-project
 
 # Crear entorno virtual
 python -m venv venv
 source venv/bin/activate  # En Windows: venv\Scripts\activate
 
 # Instalar dependencias
-pip install -r vision_wagon/requirements.txt
+pip install -r vision_wagon_project_final/vision_wagon/requirements.txt
 
 # Configurar base de datos
-cp vision_wagon/config.yaml.example vision_wagon/config.yaml
+cp vision_wagon_project_final/vision_wagon/config.yaml.example vision_wagon_project_final/vision_wagon/config.yaml
 # Editar config.yaml con tus configuraciones
 
 # Ejecutar migraciones
+cd vision_wagon_project_final/vision_wagon
 alembic upgrade head
+cd ../..
 ```
 
 ### Instalación del Frontend
 
 ```bash
 # Navegar al dashboard
-cd clients/nomada_alpha/dashboard
+cd vision_wagon_project_final/clients/nomada_alpha/dashboard
 
 # Instalar dependencias
 npm install
@@ -101,18 +106,15 @@ npm run dev
 ### Ejecutar el Sistema Principal
 
 ```bash
-# Desde el directorio raíz
+# Desde el directorio vision_wagon_project_final
 python -m vision_wagon.main
-
-# O usando el CLI
-vision-wagon start
 ```
 
 ### Ejecutar el Dashboard
 
 ```bash
 # En modo desarrollo
-cd clients/nomada_alpha/dashboard
+cd vision_wagon_project_final/clients/nomada_alpha/dashboard
 npm run dev
 
 # En modo producción (después de build)
@@ -121,7 +123,7 @@ npm run preview
 
 ## Configuración
 
-El sistema se configura a través del archivo `vision_wagon/config.yaml`:
+El sistema se configura a través del archivo `vision_wagon_project_final/vision_wagon/config.yaml`:
 
 ```yaml
 database:
@@ -203,7 +205,7 @@ docker run -p 8000:8000 vision-wagon
 ### Docker Compose
 
 ```bash
-# Ejecutar stack completo
+# Desde el directorio vision_wagon_project_final
 docker-compose up -d
 ```
 
